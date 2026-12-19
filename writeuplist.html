@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+    <meta name="description" content="Offensive and defensive security writeups — penetration testing and blue team investigations.">
+    <meta name="keywords" content="penetration testing, pentesting, OSCP, TryHackMe writeups, HackTheBox, CTF, cybersecurity, ethical hacking, blue team">
+    <meta name="author" content="Darkstar">
+    <meta name="robots" content="index, follow">
+    <title>Writeups — Darkstar</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/writeuplist.css">
+    <link rel="stylesheet" href="assets/css/search.css">
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/writeuplist.js" defer></script>
+    <script src="assets/js/footer.js" defer></script>
+    <script src="assets/js/search.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <h1 class="page-title">Writeups</h1>
+        <p class="page-lede">Penetration testing writeups and blue team investigations.</p>
+
+        <section class="writeup-search">
+            <input
+                type="text"
+                id="searchInput"
+                aria-label="Search writeups"
+                placeholder="Search by name, platform, difficulty, tag..."
+            >
+        </section>
+
+        <div id="searchResults" aria-live="polite"></div>
+
+        <section class="archive">
+            <!-- Category filter tabs -->
+            <div class="category-tabs">
+                <button class="cat-tab active" data-cat="all">
+                    <span class="dot"></span>All
+                </button>
+                <button class="cat-tab" data-cat="red">
+                    <span class="dot"></span>Red Team
+                </button>
+                <button class="cat-tab" data-cat="blue">
+                    <span class="dot"></span>Blue Team
+                </button>
+            </div>
+
+            <p id="emptyCategory" class="empty-state" hidden>No writeups in this category yet.</p>
+
+            <!-- Column headers -->
+            <div class="writeup-list-header">
+                <span>Name</span>
+                <span>Platform</span>
+                <span>Team</span>
+                <span>Difficulty</span>
+            </div>
+
+            <div class="year-block">
+                <div class="year-header" data-year="2026">
+                    <span class="chevron">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" width="14" height="14">
+                            <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>
+                        </svg>
+                    </span>
+                    <span class="year-text">2026</span>
+                    <span class="count"></span>
+                </div>
+
+                <div class="year-content">
+                    <a href="writeups/2026/Medtech/Medtech.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Medtech</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">HARD</span>
+                    </a>
+                    <a href="writeups/2026/Secura/Secura.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Secura</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <a href="writeups/2026/CorpWebsite/CorpWebsite.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Corp Website</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <a href="writeups/2026/Cryptkeeper/Cryptkeeper.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Cryptkeeper</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">HARD</span>
+                    </a>
+                    <a href="writeups/2026/SugarVale/SugarVale.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">SugarVale</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <a href="writeups/2026/Enigma/Enigma.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Enigma</span>
+                        <span class="lab-platform">HackTheBox</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty easy">Easy</span>
+                    </a>
+                    <a href="writeups/2026/operationendgame/operationendgame.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Operation Endgame</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">Hard</span>
+                    </a>
+                    <a href="writeups/2026/Carnage/Carnage.html" class="writeup-link" data-team="blue" data-cat="blue">
+                        <span class="lab-name">Carnage</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category blue">Blue</span>
+                        <span class="lab-difficulty medium">Medium</span>
+                    </a>
+                    <a href="writeups/2026/IronCorp/ironcorp.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Iron Corp</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">Hard</span>
+                    </a>
+                    <a href="writeups/2026/Robots/robots.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Robots</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">Hard</span>
+                    </a>
+                    <a href="writeups/2026/Filebrowser/filebrowser.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Filebrowser</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <a href="writeups/2026/Envizon/envizon.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Envizon</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">Hard</span>
+                    </a>
+                    <a href="writeups/2026/Ra/ra.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Ra 1.1</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty hard">Hard</span>
+                    </a>
+                    <a href="writeups/2026/Sshcontroll/sshcontroll.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">sshcontrol</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <a href="writeups/2026/infilo/infilo.html" class="writeup-link" data-team="red" data-cat="red">
+                        <span class="lab-name">Infilo</span>
+                        <span class="lab-platform">Offsec</span>
+                        <span class="lab-category red">Red</span>
+                        <span class="lab-difficulty medium">MEDIUM</span>
+                    </a>
+                    <!-- Blue team entries will go here as you add them -->
+                    <!-- Example blue team entry (commented out — uncomment and add real ones):
+                    <a href="writeups/2026/BlueSample/bluesample.html" class="writeup-link" data-team="blue" data-cat="blue">
+                        <span class="lab-name">Blue Sample Room</span>
+                        <span class="lab-platform">TryHackMe</span>
+                        <span class="lab-category blue">Blue</span>
+                        <span class="lab-difficulty medium">Medium</span>
+                    </a>
+                    -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Copyleft &copy; <span id="year"></span> &nbsp;·&nbsp; Darkstar
+    </footer>
+</body>
+</html>

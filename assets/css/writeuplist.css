@@ -1,0 +1,43 @@
+/* Writeup list page */
+.category-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+
+.cat-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text-secondary);
+    font: 500 0.9rem var(--font-body);
+    cursor: pointer;
+}
+.cat-tab:hover { border-color: var(--border-light); color: var(--text-primary); }
+.cat-tab.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-base); }
+
+.cat-tab .dot { width: 8px; height: 8px; border-radius: 50%; }
+.cat-tab[data-cat="all"] .dot  { display: none; }
+.cat-tab[data-cat="red"] .dot  { background: var(--red); }
+.cat-tab[data-cat="blue"] .dot { background: var(--blue); }
+.cat-tab.active .dot           { background: currentColor; }
+
+.writeup-list-header { font-size: 0.85rem; color: var(--text-muted); border-color: var(--border-light); padding-block: 0.5rem; }
+
+.year-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.25rem 0.75rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+}
+.year-text { font-weight: 600; color: var(--text-primary); }
+.count { font-size: 0.875rem; color: var(--text-muted); }
+.chevron { display: flex; color: var(--text-muted); transform: rotate(90deg); transition: transform 0.15s ease; }
+.is-collapsed .chevron { transform: none; }
+.is-collapsed .year-content { display: none; }
+
+@media (max-width: 600px) { .year-header { padding-inline: 0; } }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools &amp; Resources — Darkstar</title>
+    <meta name="description" content="Security tools and resources used during penetration testing and CTF challenges.">
+    <meta name="author" content="Darkstar">
+    <meta name="robots" content="index, follow">
+    <script src="assets/js/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/tools.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/footer.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <section class="tools">
+            <h1 class="page-title">Tools &amp; Resources</h1>
+            <p class="page-lede">Security tools and resources used during penetration testing and CTF challenges.</p>
+
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://gtfobins.github.io" target="_blank" rel="noopener noreferrer">GTFOBins</a>
+                    </h2>
+                    <p class="tool-desc">Quick reference for abusing Linux binaries during privilege escalation. Essential when dealing with SUIDs and sudo misconfigurations.</p>
+                    <div class="tool-tags">
+                        <span class="tag">linux</span>
+                        <span class="tag">privesc</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://book.hacktricks.xyz" target="_blank" rel="noopener noreferrer">HackTricks</a>
+                    </h2>
+                    <p class="tool-desc">Massive knowledge base covering enumeration, exploitation, and privilege escalation across Linux, Windows, and web.</p>
+                    <div class="tool-tags">
+                        <span class="tag">cheatsheet</span>
+                        <span class="tag">general</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://www.revshells.com/" target="_blank" rel="noopener noreferrer">Revshell Generator</a>
+                    </h2>
+                    <p class="tool-desc">Generate reverse shell payloads quickly for different environments. Useful during exploitation when you need a working shell fast.</p>
+                    <div class="tool-tags">
+                        <span class="tag">exploit</span>
+                        <span class="tag">shell</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a>
+                    </h2>
+                    <p class="tool-desc">Powerful data manipulation tool for decoding, encoding, hashing, and analysis. Extremely useful for handling payloads and transforming data.</p>
+                    <div class="tool-tags">
+                        <span class="tag">encoding</span>
+                        <span class="tag">analysis</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://base64.guru" target="_blank" rel="noopener noreferrer">Base64 Guru</a>
+                    </h2>
+                    <p class="tool-desc">Simple tool for encoding/decoding base64. Useful when dealing with payloads, tokens, or obfuscated data during testing.</p>
+                    <div class="tool-tags">
+                        <span class="tag">encoding</span>
+                        <span class="tag">utility</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://search.censys.io/" target="_blank" rel="noopener noreferrer">Censys</a>
+                    </h2>
+                    <p class="tool-desc">Search engine for internet-exposed hosts and services. Less commercial than Shodan, equally powerful for passive recon.</p>
+                    <div class="tool-tags">
+                        <span class="tag">recon</span>
+                        <span class="tag">osint</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://www.exploit-db.com/" target="_blank" rel="noopener noreferrer">Exploit-DB</a>
+                    </h2>
+                    <p class="tool-desc">Database of public exploits and vulnerabilities. Useful for finding proof-of-concept exploits during enumeration and exploitation phases.</p>
+                    <div class="tool-tags">
+                        <span class="tag">exploit</span>
+                        <span class="tag">database</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://any.run/" target="_blank" rel="noopener noreferrer">ANY.RUN</a>
+                    </h2>
+                    <p class="tool-desc">Interactive online sandbox. Lets you open suspicious files and links in a safe environment and observe behavior in real time.</p>
+                    <div class="tool-tags">
+                        <span class="tag">analysis</span>
+                        <span class="tag">sandbox</span>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h2 class="tool-title">
+                        <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>
+                    </h2>
+                    <p class="tool-desc">Aggregate file and URL scanning across 70+ antivirus engines. Good first step when triaging a suspicious sample.</p>
+                    <div class="tool-tags">
+                        <span class="tag">scanning</span>
+                        <span class="tag">triage</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Copyleft &copy; <span id="year"></span> &nbsp;·&nbsp; Darkstar
+    </footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* Content column, page headings and homepage */
+main {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 4rem var(--gutter) 5rem;
+}
+
+.page-title {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+.page-lede { margin-top: 0.75rem; max-width: 60ch; font-size: 1.1rem; }
+
+.about { padding: 1.5rem 0 4.5rem; }
+.about h1 {
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 6.5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    text-wrap: balance;
+}
+.about p { max-width: 62ch; margin-top: 1rem; }
+.about .page-lede { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.5; color: var(--text-primary); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.button:hover { color: var(--text-primary); background: var(--bg-secondary); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button.primary:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+
+/* Heading on the left, content on the right */
+.split {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1rem 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+}
+.split h2 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
+.split p { max-width: 62ch; }
+.split p + p, .writeup-rows + p { margin-top: 1rem; }
+.split ul { list-style: none; }
+.skills ul, .languages ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+.skills li, .languages li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.languages li { display: flex; justify-content: space-between; gap: 1rem; }
+.languages li span { color: var(--text-muted); }
+
+.empty-state { padding: 1.5rem 0; color: var(--text-muted); }
+
+@media (max-width: 760px) {
+    main { padding-top: 2.5rem; padding-bottom: 3.5rem; }
+    .about { padding: 0.5rem 0 3rem; }
+    .split { grid-template-columns: minmax(0, 1fr); padding: 2rem 0; }
+}
+@media (max-width: 520px) {
+    .skills ul, .languages ul { grid-template-columns: 1fr; }
+}

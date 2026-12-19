@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Offensive security writeup — penetration testing lab walkthrough.">
+    <meta name="keywords" content="penetration testing, pentesting, OSCP, TryHackMe, cybersecurity, ethical hacking">
+    <meta name="author" content="Darkstar">
+    <meta name="robots" content="index, follow">
+    <title>Platform - Room Name - Darkstar</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <script src="../../../assets/js/theme.js"></script>
+    <link rel="stylesheet" href="../../../assets/css/writeup.css">
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="../../../assets/css/index.css">
+    <link rel="stylesheet" href="../../../assets/css/code.css">
+    <link rel="stylesheet" href="../../../assets/css/explain.css">
+
+    <script src="../../../assets/js/nav.js" defer></script>
+    <script src="../../../assets/js/footer.js" defer></script>
+    <script src="../../../assets/js/zoomer.js" defer></script>
+    <script src="../../../assets/js/writeup.js" defer></script>
+</head>
+<body>
+    <!-- Site header is injected by assets/js/nav.js -->
+    <main>
+        <article class="writeup">
+            <div class="lab-header">
+                <h1 class="lab-title">Platform - Room Name</h1>
+
+                <ul class="lab-meta">
+                    <li><strong>Date</strong> DD-Mon-YYYY</li>
+                    <li><strong>Platform</strong> TryHackMe / Offsec</li>
+                    <li><strong>Difficulty</strong> Easy / Medium / Hard</li>
+                    <li><strong>Team</strong> <span class="team-badge red">Red Team</span></li>
+                    <li><strong>Link</strong> <a href="#" target="_blank" rel="noopener noreferrer">Open Lab ↗</a></li>
+                    <li><strong>Tags</strong>
+                        <span class="tag">web</span>
+                        <span class="tag">privesc</span>
+                    </li>
+                </ul>
+            </div>
+
+            <section class="writeup-section">
+                <h2 class="section-title">Reconnaissance</h2>
+
+                <p>Initial scanning was performed using Nmap to identify open ports
+                and services running on the target system.</p>
+
+                <img src="images/nmap1.png" class="lab-image zoomable" alt="Nmap scan results">
+
+                <div class="command-wrapper">
+                    <pre><code data-copy-content="sudo nmap -p- -T4 TARGET_IP">└─$ sudo nmap -p- -T4 TARGET_IP</code></pre>
+                </div>
+
+                <!-- Thought process block — use to explain WHY you made a decision -->
+                <details class="thought-block">
+                    <summary>Thought process: why -p- and -T4?</summary>
+                    <p>Running with <code>-p-</code> scans all 65535 ports instead of just the top 1000. This catches non-standard services.
+                    <code>-T4</code> speeds things up on a fast lab connection. On a real engagement, a slower timing would reduce noise.</p>
+                </details>
+            </section>
+
+            <section class="writeup-section">
+                <h2 class="section-title">Exploitation</h2>
+
+                <p>Describe the exploitation steps here. Use <span class="path">/etc/passwd</span> inline for paths,
+                and code blocks below for commands.</p>
+
+                <div class="command-wrapper">
+                    <pre><code data-copy-content="sqlmap -u 'http://target.com/vuln.php?id=1' --dbs">└─$ sqlmap -u 'http://target.com/vuln.php?id=1' --dbs</code></pre>
+                </div>
+
+                <details class="command-explanation">
+                    <summary>What this command does</summary>
+                    <p>SQLMap automates SQL injection detection and exploitation. The <code>--dbs</code> flag
+                    enumerates available databases once a vulnerable parameter is confirmed.</p>
+                </details>
+            </section>
+
+            <section class="writeup-section">
+                <h2 class="section-title">Privilege Escalation</h2>
+
+                <p>Describe the privilege escalation path here.</p>
+            </section>
+
+            <section class="writeup-section">
+                <h2 class="section-title">Lessons Learned</h2>
+
+                <p>Key takeaways from this lab:</p>
+                <ul style="list-style: none; padding: 0; margin-top: 10px;">
+                    <li style="padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 6px;">▸ &nbsp;Key takeaway 1</li>
+                    <li style="padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 6px;">▸ &nbsp;Key takeaway 2</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        Copyleft &copy; <span id="year"></span> &nbsp;·&nbsp; Darkstar
+    </footer>
+</body>
+</html>

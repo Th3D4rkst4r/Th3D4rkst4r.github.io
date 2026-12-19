@@ -1,0 +1,83 @@
+/* Site header (injected by nav.js on every page) */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--bg-base);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    height: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.brand:hover { color: var(--text-primary); }
+.brand svg { width: 22px; height: 20px; color: var(--accent); }
+
+.site-nav { display: flex; align-self: stretch; gap: 1.75rem; }
+.site-nav a {
+    display: flex;
+    align-items: center;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    border-block: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--text-primary); }
+.site-nav a[aria-current] { color: var(--text-primary); font-weight: 500; border-bottom-color: var(--accent); }
+
+.header-actions { margin-left: auto; display: flex; gap: 0.25rem; }
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.icon-button:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.icon-button svg { width: 20px; height: 20px; }
+
+/* Show the icon of the theme you would switch to */
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+.menu-toggle { display: none; }
+
+@media (max-width: 700px) {
+    .menu-toggle { display: inline-grid; }
+    .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem var(--gutter) 1rem;
+        background: var(--bg-base);
+        border-bottom: 1px solid var(--border);
+    }
+    .is-open .site-nav { display: flex; }
+    .site-nav a { min-height: 44px; border: 0; }
+    .site-nav a[aria-current] { color: var(--accent); }
+}

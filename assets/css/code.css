@@ -1,0 +1,6 @@
+/* Syntax highlighting (colours per theme live in global.css) */
+.kw  { color: var(--syn-keyword); }
+.fn  { color: var(--syn-function); }
+.str { color: var(--syn-string); }
+.cm  { color: var(--syn-comment); font-style: italic; }
+.num { color: var(--syn-number); }

@@ -1,0 +1,36 @@
+/* Expandable explanation / thought-process blocks */
+.thought-block, .command-explanation {
+    margin: 1.25rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+.thought-block summary, .command-explanation summary {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+}
+.thought-block summary::-webkit-details-marker,
+.command-explanation summary::-webkit-details-marker { display: none; }
+.thought-block summary::before, .command-explanation summary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: solid var(--text-muted);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    flex-shrink: 0;
+}
+.thought-block[open] summary::before, .command-explanation[open] summary::before { transform: rotate(45deg); }
+.thought-block summary:hover, .command-explanation summary:hover { background: var(--bg-card-hover); }
+
+.writeup .thought-block p, .writeup .command-explanation p { margin: 0; padding: 0.25rem 1rem 1rem; font-size: 0.94rem; }
+.thought-block pre, .command-explanation pre { border-width: 1px 0 0; border-radius: 0; }

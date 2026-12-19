@@ -1,0 +1,34 @@
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.tool-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+.tool-card:hover { border-color: var(--border-light); background: var(--bg-card-hover); }
+
+.tool-title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.tool-title a { color: var(--text-primary); }
+.tool-card:hover .tool-title a { color: var(--accent); }
+/* Whole card is clickable */
+.tool-title a::after { content: ''; position: absolute; inset: 0; }
+
+.tool-desc { margin: 0.5rem 0 1.25rem; font-size: 0.94rem; line-height: 1.6; }
+.tool-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tag {
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}

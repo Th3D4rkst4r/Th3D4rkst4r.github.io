@@ -1,0 +1,35 @@
+/* Writeup rows: used by the list, the search results and the homepage */
+.writeup-link, .writeup-list-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 130px 90px 90px;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+.writeup-link { color: var(--text-secondary); font-size: 0.925rem; }
+.writeup-link:hover { background: var(--bg-card-hover); }
+.writeup-link:hover .lab-name { color: var(--accent); }
+.writeup-link.row-hidden { display: none; }
+
+.lab-name { font-size: 1rem; font-weight: 500; color: var(--text-primary); }
+.lab-platform { color: var(--text-muted); }
+.lab-category.red  { color: var(--red); }
+.lab-category.blue { color: var(--blue); }
+
+.lab-difficulty { font-weight: 500; text-transform: lowercase; }
+.lab-difficulty::first-letter { text-transform: uppercase; }
+.writeup-link .lab-difficulty { display: block; }
+.lab-difficulty.easy   { color: var(--easy); }
+.lab-difficulty.medium { color: var(--medium); }
+.lab-difficulty.hard   { color: var(--hard); }
+
+@media (max-width: 600px) {
+    .writeup-link, .writeup-list-header { grid-template-columns: minmax(0, 1fr) 90px 64px; gap: 0.75rem; padding-inline: 0; }
+    .writeup-link .lab-category, .writeup-list-header span:nth-child(3) { display: none; }
+}
+
+/* Homepage: line the first row up with the section heading */
+.writeup-rows { margin-top: -0.85rem; }
+.writeup-rows .writeup-link { padding-inline: 0; }
+@media (max-width: 760px) { .writeup-rows { margin-top: 0; } }

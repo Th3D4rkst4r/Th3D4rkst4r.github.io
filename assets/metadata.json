@@ -1,0 +1,173 @@
+[
+  {
+    "title": "Iron Corp",
+    "url": "writeups/2026/IronCorp/ironcorp.html",
+    "platform": "TryHackMe",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "SSRF",
+      "RFI",
+      "DNS"
+    ]
+  },
+  {
+    "title": "Robots",
+    "url": "writeups/2026/Robots/robots.html",
+    "platform": "TryHackMe",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "SSH",
+      "XSS",
+      "Linux",
+      "RFI"
+    ]
+  },
+  {
+    "title": "Filebrowser",
+    "url": "writeups/2026/Filebrowser/filebrowser.html",
+    "platform": "Offsec",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "RCE",
+      "SUID"
+    ]
+  },
+  {
+    "title": "Envizon",
+    "url": "writeups/2026/Envizon/envizon.html",
+    "platform": "Tryhackme",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "OSS",
+      "RCE",
+      "Docker",
+      "nmap"
+    ]
+  },
+  {
+    "title": "Ra 1.1",
+    "url": "writeups/2026/Ra/ra.html",
+    "platform": "Tryhackme",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "AD",
+      "SMB",
+      "XMPP"
+    ]
+  },
+  {
+    "title": "sshcontrol",
+    "url": "writeups/2026/Sshcontroll/sshcontroll.html",
+    "platform": "Offsec",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "SSH",
+      "PE",
+      "Linux"
+    ]
+  },
+  {
+    "title": "Infilo",
+    "url": "writeups/2026/infilo/infilo.html",
+    "platform": "Offsec",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "prototype pollution",
+      "SSH",
+      "Node.js"
+    ]
+  },
+  {
+    "title": "Carnage",
+    "url": "writeups/2026/Carnage/Carnage.html",
+    "platform": "Tryhackme",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "Wireshark",
+      "C2",
+      "Malware"
+    ]
+  },
+  {
+    "title": "Operation Engame",
+    "url": "writeups/2026/operationendgame/operationendgame.html",
+    "platform": "Tryhackme",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "AD",
+      "Active Directory",
+      "Windows"
+    ]
+  },
+  {
+    "title": "SugarVale",
+    "url": "writeups/2026/SugarVale/SugarVale.html",
+    "platform": "Offsec",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "SSTI",
+      "Linux",
+      "SSH"
+    ]
+  },
+  {
+    "title": "Enigma",
+    "url": "writeups/2026/Enigma/Enigma.html",
+    "platform": "HackTheBox",
+    "difficulty": "Easy",
+    "year": "2026",
+    "tags": [
+      "Linux",
+      "NFS"
+    ]
+  },
+  {
+    "title": "Cryptkeeper",
+    "url": "writeups/2026/Cryptkeeper/Cryptkeeper.html",
+    "platform": "Offsec",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "XOR",
+      "RE",
+      "WASM",
+      "Linux"
+    ]
+  },
+  {
+    "title": "Secura",
+    "url": "writeups/2026/Secura/Secura.html",
+    "platform": "Offsec",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "AD",
+      "MySQL",
+      "Windows",
+      "GPO"
+    ]
+  },
+  {
+    "title": "Medtech",
+    "url": "writeups/2026/Medtech/Medtech.html",
+    "platform": "Offsec",
+    "difficulty": "Hard",
+    "year": "2026",
+    "tags": [
+      "AD",
+      "Windows",
+      "Linux",
+      "Pivoting"
+    ]
+  }
+]

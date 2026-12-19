@@ -1,0 +1,12 @@
+.contact-info { max-width: 760px; margin-top: 2.5rem; border-top: 1px solid var(--border); }
+.contact-info p {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+.contact-info strong { font-weight: 500; color: var(--text-primary); }
+.contact-info a { overflow-wrap: anywhere; }
+
+@media (max-width: 520px) { .contact-info p { grid-template-columns: minmax(0, 1fr); } }
