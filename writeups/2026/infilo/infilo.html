@@ -44,29 +44,8 @@
 
                 <p>Let's start with a port scan:</p>
                 <div class="command-wrapper output-block">
-    <div class="output-label">sudo nmap -p- 192.168.216.152</div>
-    <pre><code data-copy-content="└─$ sudo nmap -p- $IP&#10;[sudo] password for londra:&#10;Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-19 19:53 +0200&#10;Nmap scan report for 192.168.216.152&#10;Host is up (0.022s latency).&#10;Not shown: 65532 closed tcp ports (reset)&#10;PORT     STATE SERVICE&#10;22/tcp   open  ssh&#10;80/tcp   open  http&#10;3000/tcp open  ppp&#10;&#10;Nmap done: 1 IP address (1 host up) scanned in 10.02 seconds">└─$ sudo nmap -p- $IP
-[sudo] password for londra:
-Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-19 19:53 +0200
-Nmap scan report for 192.168.216.152
-Host is up (0.022s latency).
-Not shown: 65532 closed tcp ports (reset)
-PORT     STATE SERVICE
-22/tcp   open  ssh
-80/tcp   open  http
-3000/tcp open  ppp
-
-Nmap done: 1 IP address (1 host up) scanned in 10.02 seconds</code></pre>
-</div>
-                <p>The scan reveals three open ports: <b>22</b> (SSH), <b>80</b> (HTTP), and <b>3000</b>. Follow up with a version and script scan to confirm what is running on each:</p>
-                <div class="command-wrapper output-block">
-    <div class="output-label">sudo nmap -p22,80,3000 -A 192.168.216.152</div>
-    <pre><code data-copy-content="└─$ sudo nmap -p22,80,3000 -A $IP&#10;Starting Nmap 7.99 ( https://nmap.org )&#10;Nmap scan report for 192.168.216.152&#10;Host is up (0.023s latency).&#10;&#10;PORT     STATE SERVICE VERSION&#10;22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)&#10;| ssh-hostkey:&#10;|   256 f2:5a:a9:66:65:3e:d0:b8:9d:a5:16:8c:e8:16:37:e2 (ECDSA)&#10;|_  256 9b:2d:1d:f8:13:74:ce:96:82:4e:19:35:f9:7e:1b:68 (ED25519)&#10;80/tcp   open  http    Apache httpd 2.4.58 ((Ubuntu))&#10;|_http-title: Site doesn't have a title (text/html).&#10;|_http-server-header: Apache/2.4.58 (Ubuntu)&#10;3000/tcp open  http    Node.js Express framework&#10;|_http-title: Infilo - Advanced Web File Explorer&#10;Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port&#10;Device type: general purpose|router&#10;Running: Linux 4.X|5.X, MikroTik RouterOS 7.X&#10;OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5 cpe:/o:mikrotik:routeros:7 cpe:/o:linux:linux_kernel:5.6.3&#10;OS details: Linux 4.15 - 5.19, Linux 5.0 - 5.14, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)&#10;Network Distance: 4 hops&#10;Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel">└─$ sudo nmap -p22,80,3000 -A $IP
-Starting Nmap 7.99 ( https://nmap.org )
-Nmap scan report for 192.168.216.152
-Host is up (0.023s latency).
-
-PORT     STATE SERVICE VERSION
+    <div class="output-label">sudo nmap -p- -A 192.168.216.152</div>
+    <pre><code data-copy-content="PORT     STATE SERVICE VERSION&#10;22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)&#10;| ssh-hostkey:&#10;|   256 f2:5a:a9:66:65:3e:d0:b8:9d:a5:16:8c:e8:16:37:e2 (ECDSA)&#10;|_  256 9b:2d:1d:f8:13:74:ce:96:82:4e:19:35:f9:7e:1b:68 (ED25519)&#10;80/tcp   open  http    Apache httpd 2.4.58 ((Ubuntu))&#10;|_http-title: Site doesn't have a title (text/html).&#10;|_http-server-header: Apache/2.4.58 (Ubuntu)&#10;3000/tcp open  http    Node.js Express framework&#10;|_http-title: Infilo - Advanced Web File Explorer&#10;Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port&#10;Device type: general purpose|router&#10;Running: Linux 4.X|5.X, MikroTik RouterOS 7.X&#10;OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5 cpe:/o:mikrotik:routeros:7 cpe:/o:linux:linux_kernel:5.6.3&#10;OS details: Linux 4.15 - 5.19, Linux 5.0 - 5.14, MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)&#10;Network Distance: 4 hops&#10;Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel">PORT     STATE SERVICE VERSION
 22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey:
 |   256 f2:5a:a9:66:65:3e:d0:b8:9d:a5:16:8c:e8:16:37:e2 (ECDSA)

@@ -18,8 +18,8 @@
     "difficulty": "Hard",
     "year": "2026",
     "tags": [
-      "SSH",
       "XSS",
+      "SSH",
       "Linux",
       "RFI"
     ]
@@ -42,7 +42,6 @@
     "difficulty": "Hard",
     "year": "2026",
     "tags": [
-      "OSS",
       "RCE",
       "Docker",
       "nmap"
@@ -168,6 +167,19 @@
       "Windows",
       "Linux",
       "Pivoting"
+    ]
+  },
+  {
+    "title": "Corp Website",
+    "url": "writeups/2026/CorpWebsite/CorpWebsite.html",
+    "platform": "TryHackMe",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "NextJS",
+      "CVE-2025-66478",
+      "Metasploit",
+      "Linux"
     ]
   }
 ]

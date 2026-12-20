@@ -23,7 +23,7 @@
     <script src="../../../assets/js/writeup.js" defer></script>
 </head>
 <body>
-
+    <!-- Site header is injected by assets/js/nav.js -->
     <main>
         <article class="writeup">
             <div class="lab-header">
@@ -48,18 +48,9 @@
                 <h2 class="section-title">Reconnaissance</h2>
 
                 <p>Let's start by scanning the target network.</p>
-                <div class="command-wrapper">
-    <pre><code data-copy-content="sudo nmap -p- -sV TARGET_IP">└─$ sudo nmap -p- -sV TARGET_IP</code></pre>
-</div>
                 <div class="command-wrapper output-block">
     <div class="output-label">sudo nmap -p- -sV 10.129.68.219</div>
-    <pre><code data-copy-content="┌──(londra㉿kali)-[~]&#10;└─$ sudo nmap -p- -sV 10.129.68.219&#10;Starting Nmap 7.99 ( https://nmap.org ) at 2026-07-13 15:51 +0200&#10;Nmap scan report for enigma.htb (10.129.68.219)&#10;Host is up (0.015s latency).&#10;Not shown: 65522 closed tcp ports (reset)&#10;PORT      STATE SERVICE  VERSION&#10;22/tcp    open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)&#10;80/tcp    open  http     nginx 1.24.0 (Ubuntu)&#10;110/tcp   open  pop3     Dovecot pop3d&#10;111/tcp   open  rpcbind  2-4 (RPC #100000)&#10;143/tcp   open  imap     Dovecot imapd (Ubuntu)&#10;993/tcp   open  ssl/imap Dovecot imapd (Ubuntu)&#10;995/tcp   open  ssl/pop3 Dovecot pop3d&#10;2049/tcp  open  nfs_acl  3 (RPC #100227)&#10;38649/tcp open  mountd   1-3 (RPC #100005)&#10;38985/tcp open  nlockmgr 1-4 (RPC #100021)&#10;39685/tcp open  mountd   1-3 (RPC #100005)&#10;47971/tcp open  status   1 (RPC #100024)&#10;57181/tcp open  mountd   1-3 (RPC #100005)&#10;Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel&#10;&#10;Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .&#10;Nmap done: 1 IP address (1 host up) scanned in 19.60 seconds">┌──(londra㉿kali)-[~]
-└─$ sudo nmap -p- -sV 10.129.68.219
-Starting Nmap 7.99 ( https://nmap.org ) at 2026-07-13 15:51 +0200
-Nmap scan report for enigma.htb (10.129.68.219)
-Host is up (0.015s latency).
-Not shown: 65522 closed tcp ports (reset)
-PORT      STATE SERVICE  VERSION
+    <pre><code data-copy-content="PORT      STATE SERVICE  VERSION&#10;22/tcp    open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)&#10;80/tcp    open  http     nginx 1.24.0 (Ubuntu)&#10;110/tcp   open  pop3     Dovecot pop3d&#10;111/tcp   open  rpcbind  2-4 (RPC #100000)&#10;143/tcp   open  imap     Dovecot imapd (Ubuntu)&#10;993/tcp   open  ssl/imap Dovecot imapd (Ubuntu)&#10;995/tcp   open  ssl/pop3 Dovecot pop3d&#10;2049/tcp  open  nfs_acl  3 (RPC #100227)&#10;38649/tcp open  mountd   1-3 (RPC #100005)&#10;38985/tcp open  nlockmgr 1-4 (RPC #100021)&#10;39685/tcp open  mountd   1-3 (RPC #100005)&#10;47971/tcp open  status   1 (RPC #100024)&#10;57181/tcp open  mountd   1-3 (RPC #100005)&#10;Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel&#10;&#10;Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .&#10;Nmap done: 1 IP address (1 host up) scanned in 19.60 seconds">PORT      STATE SERVICE  VERSION
 22/tcp    open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
 80/tcp    open  http     nginx 1.24.0 (Ubuntu)
 110/tcp   open  pop3     Dovecot pop3d
@@ -235,7 +226,7 @@ api		   index.php	       package.json	  yarn.lock</code></pre>
 </div>
                 <p>Now, entering <code>/tmp/rootbash -p</code> gives us root access, and with it, permission to read <span class='path'>/root/root.txt</span>:</p>
                 <img src="images/gotRoot.png" class="lab-image zoomable" alt="Enigma - Root Access">
-                <p>That's it, we achieved root! I hope you liked it just as much as I did. Have a nice rest of your day!</p>
+                <p>That's it, we got root! I hope you liked it just as much as I did. Have a nice rest of your day!</p>
             </section>
         </article>
     </main>
