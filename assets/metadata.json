@@ -181,5 +181,17 @@
       "Metasploit",
       "Linux"
     ]
+  },
+  {
+    "title": "DarkTrust",
+    "url": "writeups/2026/DarkTrust/DarkTrust.html",
+    "platform": "HackTheBox",
+    "difficulty": "Medium",
+    "year": "2026",
+    "tags": [
+      "Windows",
+      "asp.net",
+      "CVE"
+    ]
   }
 ]
