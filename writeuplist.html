@@ -16,7 +16,6 @@
     <link rel="stylesheet" href="assets/css/writeuplist.css">
     <link rel="stylesheet" href="assets/css/search.css">
     <script src="assets/js/nav.js" defer></script>
-    <script src="assets/js/writeuplist.js" defer></script>
     <script src="assets/js/footer.js" defer></script>
     <script src="assets/js/search.js" defer></script>
 </head>
@@ -38,20 +37,23 @@
         <div id="searchResults" aria-live="polite"></div>
 
         <section class="archive">
-            <!-- Category filter tabs -->
-            <div class="category-tabs">
-                <button class="cat-tab active" data-cat="all">
+            <!-- Category filter tabs (filtering is done in writeuplist.css) -->
+            <div class="category-tabs" role="radiogroup" aria-label="Team">
+                <label class="cat-tab" data-cat="all">
+                    <input type="radio" name="cat" value="all" autocomplete="off" checked>
                     <span class="dot"></span>All
-                </button>
-                <button class="cat-tab" data-cat="red">
+                </label>
+                <label class="cat-tab" data-cat="red">
+                    <input type="radio" name="cat" value="red" autocomplete="off">
                     <span class="dot"></span>Red Team
-                </button>
-                <button class="cat-tab" data-cat="blue">
+                </label>
+                <label class="cat-tab" data-cat="blue">
+                    <input type="radio" name="cat" value="blue" autocomplete="off">
                     <span class="dot"></span>Blue Team
-                </button>
+                </label>
             </div>
 
-            <p id="emptyCategory" class="empty-state" hidden>No writeups in this category yet.</p>
+            <p id="emptyCategory" class="empty-state">No writeups in this category yet.</p>
 
             <!-- Column headers -->
             <div class="writeup-list-header">
@@ -63,13 +65,17 @@
 
             <div class="year-block">
                 <div class="year-header" data-year="2026">
-                    <span class="chevron">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" width="14" height="14">
-                            <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>
-                        </svg>
-                    </span>
-                    <span class="year-text">2026</span>
-                    <span class="count"></span>
+                    <details open>
+                        <summary>
+                            <span class="chevron">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" width="14" height="14">
+                                    <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/>
+                                </svg>
+                            </span>
+                            <span class="year-text">2026</span>
+                            <span class="count"></span>
+                        </summary>
+                    </details>
                 </div>
 
                 <div class="year-content">

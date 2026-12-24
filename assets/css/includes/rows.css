@@ -10,7 +10,6 @@
 .writeup-link { color: var(--text-secondary); font-size: 0.925rem; }
 .writeup-link:hover { background: var(--bg-card-hover); }
 .writeup-link:hover .lab-name { color: var(--accent); }
-.writeup-link.row-hidden { display: none; }
 
 .lab-name { font-size: 1rem; font-weight: 500; color: var(--text-primary); }
 .lab-platform { color: var(--text-muted); }

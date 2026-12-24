@@ -50,7 +50,7 @@
                 <div class="header-actions">
                     <a class="icon-button" href="${GITHUB_URL}" aria-label="GitHub" rel="me noopener" target="_blank">${GITHUB_SVG}</a>
                     <button class="icon-button theme-toggle" type="button">${SUN_SVG}${MOON_SVG}</button>
-                    <button class="icon-button menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">${BURGER_SVG}</button>
+                    <details class="menu-toggle"><summary class="icon-button" aria-label="Menu">${BURGER_SVG}</summary></details>
                 </div>
             </div>`;
         document.body.prepend(header);
@@ -65,20 +65,6 @@
         themeButton.addEventListener("click", () => siteTheme.toggle());
         document.addEventListener("themechange", labelTheme);
         labelTheme();
-
-        // Mobile menu
-        const menuButton = header.querySelector(".menu-toggle");
-        const setMenu = (open) => {
-            header.classList.toggle("is-open", open);
-            menuButton.setAttribute("aria-expanded", String(open));
-        };
-        menuButton.addEventListener("click", () => setMenu(!header.classList.contains("is-open")));
-        header.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && header.classList.contains("is-open")) {
-                setMenu(false);
-                menuButton.focus();
-            }
-        });
     }
 
     build(); // loaded with defer, so <body> is already parsed

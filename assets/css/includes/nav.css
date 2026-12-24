@@ -61,10 +61,13 @@
 [data-theme="dark"] .icon-sun { display: block; }
 [data-theme="dark"] .icon-moon { display: none; }
 
+/* Mobile menu: a <details> whose open state shows .site-nav */
 .menu-toggle { display: none; }
+.menu-toggle summary { display: grid; }
+.menu-toggle summary::-webkit-details-marker { display: none; }
 
 @media (max-width: 700px) {
-    .menu-toggle { display: inline-grid; }
+    .menu-toggle { display: block; }
     .site-nav {
         display: none;
         position: absolute;
@@ -77,7 +80,7 @@
         background: var(--bg-base);
         border-bottom: 1px solid var(--border);
     }
-    .is-open .site-nav { display: flex; }
+    .site-header:has(.menu-toggle[open]) .site-nav { display: flex; }
     .site-nav a { min-height: 44px; border: 0; }
     .site-nav a[aria-current] { color: var(--accent); }
 }

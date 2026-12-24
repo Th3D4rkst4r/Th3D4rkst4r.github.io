@@ -10,6 +10,11 @@
         text: row.textContent.toLowerCase(),
     }));
 
+    // Number of writeups behind each year
+    document.querySelectorAll(".year-block").forEach((block) => {
+        block.querySelector(".count").textContent = block.querySelectorAll(".writeup-link").length;
+    });
+
     function render() {
         const query = input.value.trim().toLowerCase();
         archive.hidden = query !== "";
@@ -24,11 +29,7 @@
             results.append(message);
             return;
         }
-        results.append(...matches.map((e) => {
-            const copy = e.row.cloneNode(true);
-            copy.classList.remove("row-hidden");
-            return copy;
-        }));
+        results.append(...matches.map((e) => e.row.cloneNode(true)));
     }
 
     input.addEventListener("input", render);

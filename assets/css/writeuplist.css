@@ -2,6 +2,7 @@
 .category-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
 
 .cat-tab {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -13,19 +14,32 @@
     color: var(--text-secondary);
     font: 500 0.9rem var(--font-body);
     cursor: pointer;
+    user-select: none;
 }
+/* Invisible radio button covering the tab */
+.cat-tab input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
+.cat-tab:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .cat-tab:hover { border-color: var(--border-light); color: var(--text-primary); }
-.cat-tab.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-base); }
+.cat-tab:has(:checked) { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-base); }
 
 .cat-tab .dot { width: 8px; height: 8px; border-radius: 50%; }
 .cat-tab[data-cat="all"] .dot  { display: none; }
 .cat-tab[data-cat="red"] .dot  { background: var(--red); }
 .cat-tab[data-cat="blue"] .dot { background: var(--blue); }
-.cat-tab.active .dot           { background: currentColor; }
+.cat-tab:has(:checked) .dot    { background: currentColor; }
+
+/* Category filter */
+.archive:has([name="cat"][value="red"]:checked)  .writeup-link:not([data-cat="red"]),
+.archive:has([name="cat"][value="blue"]:checked) .writeup-link:not([data-cat="blue"]) { display: none; }
+
+#emptyCategory { display: none; }
+.archive:has([name="cat"][value="red"]:checked):not(:has(.writeup-link[data-cat="red"]))   #emptyCategory,
+.archive:has([name="cat"][value="blue"]:checked):not(:has(.writeup-link[data-cat="blue"])) #emptyCategory { display: block; }
 
 .writeup-list-header { font-size: 0.85rem; color: var(--text-muted); border-color: var(--border-light); padding-block: 0.5rem; }
 
-.year-header {
+/* Year block: <details> in the header, open by default */
+.year-header summary {
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -34,10 +48,11 @@
     cursor: pointer;
     user-select: none;
 }
+.year-header summary::-webkit-details-marker { display: none; }
 .year-text { font-weight: 600; color: var(--text-primary); }
 .count { font-size: 0.875rem; color: var(--text-muted); }
-.chevron { display: flex; color: var(--text-muted); transform: rotate(90deg); transition: transform 0.15s ease; }
-.is-collapsed .chevron { transform: none; }
-.is-collapsed .year-content { display: none; }
+.chevron { display: flex; color: var(--text-muted); transition: transform 0.15s ease; }
+.year-header [open] .chevron { transform: rotate(90deg); }
+.year-header:not(:has([open])) + .year-content { display: none; }
 
-@media (max-width: 600px) { .year-header { padding-inline: 0; } }
+@media (max-width: 600px) { .year-header summary { padding-inline: 0; } }
