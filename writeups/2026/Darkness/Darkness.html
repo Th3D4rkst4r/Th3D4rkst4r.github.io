@@ -40,6 +40,11 @@
             </div>
 
             <section class="writeup-section">
+                <h2 class="section-title">Summary</h2>
+
+                <p>Through thorough enumeration we uncover a hidden subdomain in the ADIDNS (Active Directory-Integrated DNS) that hosts a vulnerable version of TeamCity. A quick search reveals that this version is affected by CVE-2026-136858, which we exploit with Metasploit to gain an initial foothold as the <b>svc_teamcity</b> user. While enumerating the host, we recover a scrambled password; once unscrambled, it lets us pivot to the user <b>l.dustiness</b>. From there we turn to AD CS and find it vulnerable to CVE-2026-54121, better known as Certighost. Leveraging a publicly available proof of concept, we abuse this flaw to ultimately escalate to Administrator and compromise the domain.</p>
+            </section>
+            <section class="writeup-section">
                 <h2 class="section-title">Reconnaissance</h2>
 
                 <h3>Lets start with an nmap scan:</h3>
@@ -134,7 +139,7 @@
                 <div class="command-wrapper">
     <pre><code data-copy-content="run">└─$ run</code></pre>
 </div>
-                <p>It should land a shell as user <b>darkness</b>:</p>
+                <p>It should land a shell as user <b>svc_teamcity</b>:</p>
                 <img src="images/wearethedarkness.png" class="lab-image zoomable" alt="">
             </section>
             <section class="writeup-section">
