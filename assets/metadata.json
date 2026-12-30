@@ -193,5 +193,16 @@
       "asp.net",
       "CVE"
     ]
+  },
+  {
+    "title": "Darkness",
+    "url": "writeups/2026/Darkness/Darkness.html",
+    "platform": "HackTheBox",
+    "difficulty": "Easy",
+    "year": "2026",
+    "tags": [
+      "Windows",
+      "AD"
+    ]
   }
 ]
