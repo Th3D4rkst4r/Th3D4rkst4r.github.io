@@ -1,0 +1,58 @@
+/* Winter look. nav.js sets data-season="winter" on <html> from 1 December
+   through 1 January; outside those dates nothing in this file applies. */
+
+/* Caps of snow on the logo and the buttons */
+[data-season="winter"] :is(.brand, .button) { position: relative; }
+[data-season="winter"] :is(.brand, .button)::before {
+    content: '';
+    position: absolute;
+    inset: -8px -2px auto;
+    height: 14px;
+    background: url('../../img/snow-cap.svg') 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+[data-season="winter"] .brand::before { inset: -2px auto auto -4px; width: 30px; height: 8px; }
+
+/* Drifts of snow on the header line, the tool cards and the footer line */
+[data-season="winter"] .site-header::before,
+[data-season="winter"] .tool-card::before,
+[data-season="winter"] body > footer::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 14px;
+    background: url('../../img/snow-drift.svg') 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+[data-season="winter"] .site-header::before { bottom: 0; z-index: -1; height: 9px; }
+[data-season="winter"] .tool-card::before { inset-inline: 6px; height: 12px; }
+[data-season="winter"] body > footer { position: relative; }
+
+/* Mirror every second one, so neighbours don't look identical */
+[data-season="winter"] :is(.button, .tool-card):nth-child(even)::before { transform: scaleX(-1); }
+
+/* Falling snow, behind the content: two layers of one repeating tile. A layer
+   sinks by exactly one tile per loop, so the loop is seamless. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    [data-season="winter"] body { isolation: isolate; }
+    [data-season="winter"] body::before,
+    [data-season="winter"] body::after {
+        --tile: 600px;
+        content: '';
+        position: fixed;
+        inset: calc(-1 * var(--tile)) -20px 0;
+        z-index: -1;
+        background: url('../../img/snowflakes.svg') 0 0 / auto var(--tile);
+        opacity: 0.7;
+        pointer-events: none;
+        animation: snow-fall 18s linear infinite, snow-sway 7s ease-in-out infinite alternate;
+    }
+    [data-season="winter"] body::after {
+        --tile: 400px;
+        background-position: 170px 0;
+        opacity: 0.45;
+        animation-duration: 20s, 11s;
+    }
+}
+@keyframes snow-fall { to { transform: translateY(var(--tile)); } }
+@keyframes snow-sway { from { translate: -12px; } to { translate: 12px; } }

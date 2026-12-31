@@ -67,5 +67,12 @@
         labelTheme();
     }
 
+    // Winter look from 1 December through 1 January, by the visitor's own date
+    // (months count from 0). The snow itself is in assets/css/includes/winter.css.
+    const now = new Date();
+    if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1)) {
+        document.documentElement.dataset.season = "winter";
+    }
+
     build(); // loaded with defer, so <body> is already parsed
 })();

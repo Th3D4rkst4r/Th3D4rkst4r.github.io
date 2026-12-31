@@ -53,7 +53,7 @@ main {
 }
 .split h2 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--text-primary); }
 .split p { max-width: 62ch; }
-.split p + p, .writeup-rows + p { margin-top: 1rem; }
+.split p + p, .split ul + p, .writeup-rows + p { margin-top: 1rem; }
 .split ul { list-style: none; }
 .skills ul, .languages ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
 .skills li, .languages li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
